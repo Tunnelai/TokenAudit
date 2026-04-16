@@ -1,0 +1,34 @@
+# TokenAudit 配置文件
+
+# API 提供商配置
+providers:
+  official:
+    name: "OpenAI Official"
+    api_url: "https://api.openai.com/v1"
+    api_key: "${OPENAI_API_KEY}"  # 使用环境变量
+    
+  proxies:
+    - name: "Proxy1"
+      api_url: "https://proxy1.example.com/v1"
+      api_key: "${PROXY1_API_KEY}"
+    - name: "Proxy2"
+      api_url: "https://proxy2.example.com/v1"
+      api_key: "${PROXY2_API_KEY}"
+
+# 监控配置
+monitoring:
+  # 检查间隔（秒）
+  check_interval: 60
+  # 异常阈值（百分比）
+  anomaly_threshold: 10
+  # 是否启用告警
+  enable_alerts: true
+
+# 报告配置
+reporting:
+  # 报告输出目录
+  output_dir: "./reports"
+  # 报告格式
+  formats:
+    - json
+    - markdown
